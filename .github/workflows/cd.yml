@@ -1,0 +1,74 @@
+name: CD
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write # publicar la imagen en GitHub Container Registry
+
+# Nunca dos despliegues a la vez.
+concurrency:
+  group: cd-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: production
+      url: ${{ vars.PRODUCTION_URL }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # Versión = SHA corto; imagen = ghcr.io/<dueño>/<repo> en minúsculas.
+      - id: meta
+        run: |
+          version="${GITHUB_SHA::7}"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "image=ghcr.io/${GITHUB_REPOSITORY,,}:$version" >> "$GITHUB_OUTPUT"
+
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Construir y publicar la imagen
+        env:
+          IMAGE: ${{ steps.meta.outputs.image }}
+          APP_VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          docker build --build-arg APP_VERSION="$APP_VERSION" -t "$IMAGE" .
+          docker push "$IMAGE"
+
+      - name: Desplegar en Render
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+          IMAGE: ${{ steps.meta.outputs.image }}
+        run: |
+          test -n "$HOOK" || { echo "::error::Falta el secret RENDER_DEPLOY_HOOK_URL"; exit 1; }
+          curl -fsS -X POST -G "$HOOK" --data-urlencode "imgURL=$IMAGE" > /dev/null
+
+      # El deploy es asíncrono: se espera hasta que producción muestre la versión nueva.
+      - name: Verificar producción
+        env:
+          URL: ${{ vars.PRODUCTION_URL }}
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          test -n "$URL" || { echo "::error::Falta la variable PRODUCTION_URL"; exit 1; }
+          URL="${URL%/}"
+          for i in $(seq 1 30); do
+            js=$(curl -fsS "$URL/" | grep -o '/assets/[^"]*\.js' | head -1) || js=""
+            if [ -n "$js" ] && curl -fsS "$URL$js" | grep -qF "$VERSION"; then
+              curl -f "$URL/healthz"
+              echo "Producción muestra la versión $VERSION"
+              exit 0
+            fi
+            echo "Intento $i: todavía no aparece $VERSION"
+            sleep 10
+          done
+          echo "::error::Producción no mostró la versión $VERSION a tiempo"
+          exit 1
