@@ -40,7 +40,7 @@ Commits pequeños, uno por idea. Cada integrante debe tener commits propios en e
    ```
    Si se cambió Docker: `docker compose up --build` y `curl -f http://localhost:8080/healthz`.
 2. Subir la rama y abrir un PR hacia `main`. Completar la plantilla (qué cambia, por qué, cómo probarlo).
-3. Esperar que el CI quede en verde. Los checks `lint`, `test`, `audit` y `docker-build` son obligatorios y un check en rojo bloquea el merge.
+3. Esperar que el CI quede en verde. Los checks `lint`, `test`, `audit`, `docker-build` y `trivy` son obligatorios y un check en rojo bloquea el merge.
 4. Pedir revisión a **otro integrante**. Se exige 1 aprobación; quien subió el último commit no puede aprobar su propio PR.
 5. Con la aprobación y el CI en verde, hacer el merge. Al fusionar corre el CD y se despliega a producción.
 

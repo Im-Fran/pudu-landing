@@ -41,7 +41,7 @@ npm run build     # genera dist/
 ```mermaid
 flowchart LR
   A[Commit en feature/*] --> B[Pull request a main]
-  B --> C{CI: lint, test, audit, docker-build}
+  B --> C{CI: lint, test, audit, docker-build, trivy}
   C -- rojo --> A
   C -- verde --> D[Aprobación de otro integrante]
   D --> E[Merge a main]
@@ -66,7 +66,7 @@ El plan gratuito de Render se duerme tras 15 minutos sin tráfico: abrir la URL 
 
 ## Protección de `main`
 
-`./scripts/proteger-main.sh` exige PR, 1 aprobación de otro integrante y los checks `lint`, `test`, `audit` y `docker-build`, también para administradores.
+`./scripts/proteger-main.sh` exige PR, 1 aprobación de otro integrante y los checks `lint`, `test`, `audit`, `docker-build` y `trivy`, también para administradores.
 
 ## Demostración en vivo
 
