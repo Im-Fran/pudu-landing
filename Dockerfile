@@ -1,5 +1,5 @@
 # Etapa 1: compila la landing (Node solo existe aquí, no en la imagen final).
-FROM node:22-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /app
 # Primero los manifiestos: la capa de dependencias se reutiliza si no cambian.
 COPY package.json package-lock.json ./
