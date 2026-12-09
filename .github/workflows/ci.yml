@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 
 # Los nombres de los jobs son los checks requeridos en scripts/proteger-main.sh.
-# No renombrar lint, test, audit ni docker-build sin actualizar ese script.
+# No renombrar lint, test, audit, docker-build ni trivy sin actualizar ese script.
 jobs:
   lint:
     runs-on: ubuntu-latest
@@ -78,9 +78,8 @@ jobs:
           test "$(docker exec landing id -u)" != "0"
 
   # Mejora (opcional del enunciado): escaneo de vulnerabilidades de la imagen.
-  # Está en modo reporte (exit-code 0) y NO es un check requerido de main, así
-  # que no bloquea merges. Para volverlo bloqueante: exit-code "1" y agregarlo
-  # a los checks de scripts/proteger-main.sh.
+  # Check requerido de main: falla si hay vulnerabilidades HIGH o CRITICAL con
+  # parche disponible. Construye sin caché para que "apk upgrade" no quede viejo.
   trivy:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -93,11 +92,10 @@ jobs:
           load: true
           push: false
           tags: pudu-landing:scan
-          cache-from: type=gha
       # Acción fijada por SHA (v0.36.0) para evitar que una etiqueta movida cambie el código.
       - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
         with:
           image-ref: pudu-landing:scan
           severity: HIGH,CRITICAL
           ignore-unfixed: true
-          exit-code: "0"
+          exit-code: "1"

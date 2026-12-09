@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Protege main: exige PR, 1 aprobación y los 4 checks del CI; sin push directo.
+# Protege main: exige PR, 1 aprobación y los 5 checks del CI; sin push directo.
 # Requiere gh autenticado con permisos de administrador. Uso: ./scripts/proteger-main.sh
 set -euo pipefail
 
@@ -9,7 +9,7 @@ gh api -X PUT "repos/$repo/branches/main/protection" --input - > /dev/null <<'JS
 {
   "required_status_checks": {
     "strict": true,
-    "contexts": ["lint", "test", "audit", "docker-build"]
+    "contexts": ["lint", "test", "audit", "docker-build", "trivy"]
   },
   "enforce_admins": true,
   "required_pull_request_reviews": {
