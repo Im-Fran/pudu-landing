@@ -1,9 +1,7 @@
 # Etapa 1: compila la landing (Node solo existe aquí, no en la imagen final).
-# Versiones fijas (no "latest"): el build de hoy es igual al de mañana.
-ARG NODE_VERSION=26-alpine
-ARG NGINX_VERSION=stable-alpine-slim
-
-FROM node:${NODE_VERSION} AS build
+# Versión exacta + digest: la imagen base no cambia aunque se publique otra con la misma etiqueta.
+# Van directo en el FROM (no en ARG) para que Dependabot las detecte y proponga actualizaciones.
+FROM node:26.15.0-alpine3.25@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS build
 WORKDIR /app
 # Primero los manifiestos: la capa de dependencias se reutiliza si no cambian.
 COPY package.json package-lock.json ./
@@ -15,7 +13,7 @@ ENV APP_VERSION=$APP_VERSION
 RUN npm run build
 
 # Etapa 2: solo nginx y los archivos estáticos, como usuario no root (puerto 8080).
-FROM nginxinc/nginx-unprivileged:${NGINX_VERSION}
+FROM nginxinc/nginx-unprivileged:1.30.6-alpine-slim@sha256:5d8bb9437d74a600ec5dbf90c035451c724dc33eac8d3a71078f6f8612c345f6
 # Metadatos OCI: de dónde viene la imagen y qué commit/versión es.
 ARG APP_VERSION=dev
 LABEL org.opencontainers.image.source="https://github.com/Im-Fran/pudu-landing" \
