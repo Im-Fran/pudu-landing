@@ -4,20 +4,20 @@ Si en la demo el CI o el CD fallan o se demoran, se muestra una ejecución exito
 
 ## Enlaces
 
-- **CD exitoso en `main`:** https://github.com/Im-Fran/pudu-landing/actions/runs/47727387207
+- **CD exitoso en `main`:** https://github.com/Im-Fran/pudu-landing/actions/runs/48430461810 (merge del PR #12, versión `9dfb6c3`, tag `v1.0.9`)
 - **Lista de ejecuciones del CD:** https://github.com/Im-Fran/pudu-landing/actions/workflows/cd.yml
 - **Lista de ejecuciones del CI:** https://github.com/Im-Fran/pudu-landing/actions/workflows/ci.yml
-- **PR fusionado de ejemplo (CI en verde, aprobación y merge):** _completar con el enlace del PR #… que se use como respaldo_
+- **PR fusionado de ejemplo (CI en verde, aprobación y merge):** https://github.com/Im-Fran/pudu-landing/pull/12
 
 ## Capturas
 
-Guardar las capturas en `docs/img/` y enlazarlas aquí:
+Capturas guardadas en `docs/img/`:
 
 | Qué muestra | Archivo |
 |---|---|
-| CI en verde: `lint`, `test`, `audit`, `docker-build` | `docs/img/ci-verde.png` _(pendiente)_ |
-| Merge bloqueado por check en rojo (evidencia de la Persona 4) | `docs/img/merge-bloqueado.png` _(pendiente)_ |
-| CD exitoso (run 47727387207) y su *Summary* | `docs/img/cd-exitoso.png` _(pendiente)_ |
+| CI en verde: `lint`, `test`, `audit`, `docker-build`, `trivy` (PR #13) | [![CI en verde](img/ci-verde.png)](img/ci-verde.png) |
+| Merge bloqueado: falta la aprobación requerida aunque los checks pasen (PR #9) | [![Merge bloqueado](img/merge-bloqueado.png)](img/merge-bloqueado.png) |
+| CD exitoso (run 48430461810) y su *Summary* | [![CD exitoso](img/cd-exitoso.png)](img/cd-exitoso.png) |
 | Producción con banner y versión en el pie | `docs/img/produccion.png` _(pendiente)_ |
 
 ## Cómo usarlo en la demo
