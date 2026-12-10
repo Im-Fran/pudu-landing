@@ -13,7 +13,7 @@ La Evaluación 1 propuso una arquitectura para **Pudú Arena** (juego 5 contra 5
 | Despliegue | Infraestructura como código (planeada) | GitHub Actions: CI en PR, CD al fusionar; imagen en GHCR y deploy hook de Render |
 | Latencia | < 80 ms p95 en Chile, Perú y Argentina | No es requisito de una landing estática; no se midió |
 | Disponibilidad | SLA objetivo 99,5 % (cálculo en serie de los servicios) | Sin SLA: Render Free se duerme a los 15 min; se mitiga con `keep-warm` para la demo |
-| Seguridad | IAM mínimo privilegio, KMS, cifrado en reposo, UDP firmado | Imagen sin root, `main` protegida, secretos solo en GitHub Secrets, escaneo Trivy (informativo) |
+| Seguridad | IAM mínimo privilegio, KMS, cifrado en reposo, UDP firmado | Imagen sin root, `main` protegida, secretos solo en GitHub Secrets, escaneo Trivy de la imagen (check requerido: bloquea el merge si hay vulnerabilidades HIGH o CRITICAL con parche) |
 | Respaldo y recuperación | RPO 5 min, RTO 15 min / 1 h | Revertir redesplegando el SHA anterior (ver `docs/despliegue.md`) |
 | Costo mensual | ≈ USD 4.373 (AWS Pricing Calculator); ≈ USD 5.980 con nuestro perfil de carga; presupuesto USD 5.000 | **$0** (GitHub Actions y GHCR gratis en repos públicos; Render Free) |
 
