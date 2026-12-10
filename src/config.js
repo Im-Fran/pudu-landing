@@ -11,7 +11,7 @@ export const company = {
 // Feature dummy para la demostración en vivo:
 // cambiar enabled a true (o editar el texto), hacer commit y abrir el PR.
 export const banner = {
-  enabled: false,
+  enabled: true,
   text: '🦌 Nueva temporada de Pudú Arena: ¡ya disponible!',
 };
 
