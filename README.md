@@ -74,7 +74,7 @@ El plan gratuito de Render se duerme tras 15 minutos sin tráfico: abrir la URL 
 2. Abrir el PR → CI en verde → aprobación → merge.
 3. El CD despliega; el banner y la nueva versión del pie se ven en la URL pública.
 
-**Plan B:** PENDIENTE (enlace y capturas de una ejecución exitosa del CI y del CD).
+**Plan B:** si la plataforma de despliegue falla por causas externas, se muestra una ejecución exitosa anterior del CI y del CD. Enlaces y capturas en [docs/plan-b.md](docs/plan-b.md).
 
 ## Estructura
 
@@ -91,7 +91,14 @@ El pie de página muestra `APP_VERSION`; si no existe, `git describe`, y si no, 
 
 ## Relación con la Evaluación 1
 
-PENDIENTE (completar por el grupo).
+La Evaluación 1 propuso la plataforma de **Pudú Arena** en AWS (GameLift sobre EC2, Cognito, API Gateway, Lambda y DynamoDB, ≈ USD 4.373/mes). Esta evaluación despliega solo la **landing** estática de Pudú Games, por eso la infraestructura es distinta:
+
+- **Alcance:** la landing no necesita servidores de partida ni base de datos; lo que se demuestra es el flujo rama → PR → CI → aprobación → CD.
+- **Costo:** Render Free + GHCR + GitHub Actions cuestan $0, frente a miles de dólares al mes de la arquitectura completa.
+- **Tiempo:** montar GameLift, FlexMatch y Cognito no cabe en el plazo; un contenedor estático se despliega en minutos.
+- **Portabilidad:** la imagen Docker podría correr en un servicio de contenedores de AWS sin cambiar el CI.
+
+Comparación detallada en [docs/relacion-evaluacion-1.md](docs/relacion-evaluacion-1.md).
 
 ## Declaración de uso de IA
 
